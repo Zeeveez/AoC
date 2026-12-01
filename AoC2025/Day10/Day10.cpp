@@ -2,6 +2,7 @@
 #include <limits>
 #include <cmath>
 #include <algorithm>
+#include <numeric>
 
 #include "Day10.h"
 
@@ -79,27 +80,13 @@ namespace AoC2025 {
         }
     }
 
-    void Day10::Machine::Press(int buttonIdx, int noTimes) {
-        for (int i = 0; i < noTimes; i++) {
-            for (auto& buttonEffect : buttonMappings[buttonIdx]) {
-                voltages[buttonEffect] -= 1;
-            }
-        }
-    }
-
-    int Day10::Machine::CountRequiredLightButtons() {
-        int best = std::numeric_limits<int>::max();
-        CountRequiredLightButtons(requiredLights, 0, best);
-        return best;
-    }
-
-    void Day10::Machine::CountRequiredLightButtons(std::uint64_t requiredLights, std::uint64_t currentLights, int& best, int runningTotal, int index) {
-        if (runningTotal >= best) { return; }
-        if (currentLights == requiredLights) { best = runningTotal; return; }
-        if (index >= buttonValues.size()) { return; }
-
-        CountRequiredLightButtons(requiredLights, currentLights, best, runningTotal, index + 1);
-        CountRequiredLightButtons(requiredLights, currentLights ^ buttonValues[index], best, runningTotal + 1, index + 1);
+    int Day10::Machine::CountRequiredLightButtons(std::uint64_t currentLights, int runningTotal, int index) {
+        if (currentLights == requiredLights) { return runningTotal; }
+        if (index >= buttonValues.size()) { return std::numeric_limits<int>::max(); }
+        return std::min(
+            CountRequiredLightButtons(currentLights, runningTotal, index + 1),
+            CountRequiredLightButtons(currentLights ^ buttonValues[index], runningTotal + 1, index + 1)
+        );
     }
 
     int Day10::Machine::CountRequiredVoltageButtons() {
@@ -141,28 +128,15 @@ namespace AoC2025 {
     void Day10::Parse() {
         machines = {};
         for (auto& line : rawData) {
-            if (line == "") { continue; }
             machines.push_back(Machine(line));
         }
     }
 
     AoC::DayResult::PuzzleResult Day10::A() {
-        std::int64_t res = 0;
-
-        for (auto& machine : machines) {
-            res += machine.CountRequiredLightButtons();
-        }
-
-        return res;
+        return std::accumulate(machines.begin(), machines.end(), 0, [](int acc, Machine& machine) { return acc + machine.CountRequiredLightButtons(); });
     }
 
     AoC::DayResult::PuzzleResult Day10::B() {
-        std::int64_t res = 0;
-
-        for (auto& machine : machines) {
-            res += machine.CountRequiredVoltageButtons();
-        }
-
-        return res;
+        return std::accumulate(machines.begin(), machines.end(), 0, [](int acc, Machine& machine) { return acc + machine.CountRequiredVoltageButtons(); });
     }
 }
