@@ -97,32 +97,32 @@ int main()
     auto D19P2 = AoC2021::Day19::B(AoC::Helpers::ReadTokens<std::string>("./Day19.txt"));
     std::cout << "Day 19 - B (" << std::format("{:10.4f}", D19P2.second.count()) << "ms): " << D19P2.first << "\n";
 
-    auto D20P1 = AoC2021::Day20::A(AoC::Helpers::ReadTokens<std::string>("./Day20.txt"));
-    std::cout << "Day 20 - A (" << std::format("{:10.4f}", D20P1.second.count()) << "ms): " << D20P1.first << "\n";
-    auto D20P2 = AoC2021::Day20::B(AoC::Helpers::ReadTokens<std::string>("./Day20.txt"));
-    std::cout << "Day 20 - B (" << std::format("{:10.4f}", D20P2.second.count()) << "ms): " << D20P2.first << "\n";
+    //auto D20P1 = AoC2021::Day20::A(AoC::Helpers::ReadTokens<std::string>("./Day20.txt"));
+    //std::cout << "Day 20 - A (" << std::format("{:10.4f}", D20P1.second.count()) << "ms): " << D20P1.first << "\n";
+    //auto D20P2 = AoC2021::Day20::B(AoC::Helpers::ReadTokens<std::string>("./Day20.txt"));
+    //std::cout << "Day 20 - B (" << std::format("{:10.4f}", D20P2.second.count()) << "ms): " << D20P2.first << "\n";
 
-    auto D21P1 = AoC2021::Day21::A(AoC::Helpers::ReadTokens<std::string>("./Day21.txt"));
-    std::cout << "Day 21 - A (" << std::format("{:10.4f}", D21P1.second.count()) << "ms): " << D21P1.first << "\n";
-    auto D21P2 = AoC2021::Day21::B(AoC::Helpers::ReadTokens<std::string>("./Day21.txt"));
-    std::cout << "Day 21 - B (" << std::format("{:10.4f}", D21P2.second.count()) << "ms): " << D21P2.first << "\n";
+    //auto D21P1 = AoC2021::Day21::A(AoC::Helpers::ReadTokens<std::string>("./Day21.txt"));
+    //std::cout << "Day 21 - A (" << std::format("{:10.4f}", D21P1.second.count()) << "ms): " << D21P1.first << "\n";
+    //auto D21P2 = AoC2021::Day21::B(AoC::Helpers::ReadTokens<std::string>("./Day21.txt"));
+    //std::cout << "Day 21 - B (" << std::format("{:10.4f}", D21P2.second.count()) << "ms): " << D21P2.first << "\n";
 
-    auto D22P1 = AoC2021::Day22::A(AoC::Helpers::ReadTokens<std::string>("./Day22.txt"));
-    std::cout << "Day 22 - A (" << std::format("{:10.4f}", D22P1.second.count()) << "ms): " << D22P1.first << "\n";
-    auto D22P2 = AoC2021::Day22::B(AoC::Helpers::ReadTokens<std::string>("./Day22.txt"));
-    std::cout << "Day 22 - B (" << std::format("{:10.4f}", D22P2.second.count()) << "ms): " << D22P2.first << "\n";
+    //auto D22P1 = AoC2021::Day22::A(AoC::Helpers::ReadTokens<std::string>("./Day22.txt"));
+    //std::cout << "Day 22 - A (" << std::format("{:10.4f}", D22P1.second.count()) << "ms): " << D22P1.first << "\n";
+    //auto D22P2 = AoC2021::Day22::B(AoC::Helpers::ReadTokens<std::string>("./Day22.txt"));
+    //std::cout << "Day 22 - B (" << std::format("{:10.4f}", D22P2.second.count()) << "ms): " << D22P2.first << "\n";
 
-    auto D23P1 = AoC2021::Day23::A(AoC::Helpers::ReadTokens<std::string>("./Day23.txt"));
-    std::cout << "Day 23 - A (" << std::format("{:10.4f}", D23P1.second.count()) << "ms): " << D23P1.first << "\n";
-    auto D23P2 = AoC2021::Day23::B(AoC::Helpers::ReadTokens<std::string>("./Day23.txt"));
-    std::cout << "Day 23 - B (" << std::format("{:10.4f}", D23P2.second.count()) << "ms): " << D23P2.first << "\n";
+    //auto D23P1 = AoC2021::Day23::A(AoC::Helpers::ReadTokens<std::string>("./Day23.txt"));
+    //std::cout << "Day 23 - A (" << std::format("{:10.4f}", D23P1.second.count()) << "ms): " << D23P1.first << "\n";
+    //auto D23P2 = AoC2021::Day23::B(AoC::Helpers::ReadTokens<std::string>("./Day23.txt"));
+    //std::cout << "Day 23 - B (" << std::format("{:10.4f}", D23P2.second.count()) << "ms): " << D23P2.first << "\n";
 
     std::cout << "Day 24 - A (       N/Ams): 94992994195998\n";
     std::cout << "Day 24 - B (       N/Ams): 21191861151161\n";
 
-    auto D25P1 = AoC2021::Day25::A(AoC::Helpers::ReadTokens<std::string>("./Day25.txt"));
-    std::cout << "Day 25 - A (" << std::format("{:10.4f}", D25P1.second.count()) << "ms): " << D25P1.first << "\n";
-    std::cout << "Day 25 - B (       N/Ams): N/A\n";
+    //auto D25P1 = AoC2021::Day25::A(AoC::Helpers::ReadTokens<std::string>("./Day25.txt"));
+    //std::cout << "Day 25 - A (" << std::format("{:10.4f}", D25P1.second.count()) << "ms): " << D25P1.first << "\n";
+    //std::cout << "Day 25 - B (       N/Ams): N/A\n";
 
     auto total = D01P1.second + D01P2.second
         + D02P1.second + D02P2.second
@@ -143,12 +143,12 @@ int main()
         + D17P1.second + D17P2.second
         + D18P1.second + D18P2.second
         + D19P1.second + D19P2.second
-        + D20P1.second + D20P2.second
+ /*       + D20P1.second + D20P2.second
         + D21P1.second + D21P2.second
         + D22P1.second + D22P2.second
-        + D23P1.second + D23P2.second
+        + D23P1.second + D23P2.second*/
         /*+ D24P1.second + D24P2.second*/
-        + D25P1.second /*+ D25P2.second*/;
+        /*+ D25P1.second + D25P2.second*/;
 
     std::cout << "\nTotal Time: " << std::format("{:10.4f}", total.count()) << "ms\n";
 }
