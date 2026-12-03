@@ -1,6 +1,5 @@
 #pragma once
 #include <vector>
-#include <string>
 #include "../../Shared/Day/Day.h"
 
 namespace AoC2026 {

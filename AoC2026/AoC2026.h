@@ -5,3 +5,4 @@
 #include "../Shared/Year/Year.h"
 
 #include "Day01/Day01.h"
+#include "Day03/Day03.h"

@@ -4,5 +4,6 @@ int main()
 {
     AoC::Year<2026> year;
     year.days.push_back(AoC2026::Day01().Run());
+    year.days.push_back(AoC2026::Day03().Run());
     std::cout << year;
 }
