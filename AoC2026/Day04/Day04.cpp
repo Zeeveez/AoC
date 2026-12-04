@@ -25,6 +25,7 @@ namespace AoC2026 {
         next_length:
         }
         std::unreachable();
+        return 0;
     }
 
     void Day04::Parse() {
