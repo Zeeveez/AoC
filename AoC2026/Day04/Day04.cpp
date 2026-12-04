@@ -1,6 +1,5 @@
 #include "Day04.h"
 #include <iostream>
-#include <utility>
 
 namespace AoC2026 {
     Day04::BarCode::BarCode(std::string base) {
