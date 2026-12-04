@@ -1,6 +1,3 @@
-#include <vector>
-#include <algorithm>
-
 #include "Day03.h"
 
 namespace AoC2026 {
