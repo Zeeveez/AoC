@@ -11,6 +11,43 @@
 #include "../../Helpers/Helpers.h"
 
 namespace AoC {
+    namespace Loaders {
+        template<typename U>
+        U Load(const std::string& fileName) {}
+        template<>
+        inline std::vector<std::vector<std::uint64_t>> Load<std::vector<std::vector<std::uint64_t>>>(const std::string& fileName) {
+            return AoC::Helpers::ReadTokenGrid<std::uint64_t>(fileName);
+        }
+        template<>
+        inline std::vector<std::vector<std::uint32_t>> Load<std::vector<std::vector<std::uint32_t>>>(const std::string& fileName) {
+            return AoC::Helpers::ReadTokenGrid<std::uint32_t>(fileName);
+        }
+        template<>
+        inline std::vector<std::vector<std::uint16_t>> Load<std::vector<std::vector<std::uint16_t>>>(const std::string& fileName) {
+            return AoC::Helpers::ReadTokenGrid<std::uint16_t>(fileName);
+        }
+        template<>
+        inline std::vector<std::uint64_t> Load<std::vector<std::uint64_t>>(const std::string& fileName) {
+            return AoC::Helpers::ReadTokens<std::uint64_t>(fileName);
+        }
+        template<>
+        inline std::vector<std::uint32_t> Load<std::vector<std::uint32_t>>(const std::string& fileName) {
+            return AoC::Helpers::ReadTokens<std::uint32_t>(fileName);
+        }
+        template<>
+        inline std::vector<std::int64_t> Load<std::vector<std::int64_t>>(const std::string& fileName) {
+            return AoC::Helpers::ReadCommaDelimitedList(fileName);
+        }
+        template<>
+        inline std::vector<std::string> Load<std::vector<std::string>>(const std::string& fileName) {
+            return AoC::Helpers::ReadLines(fileName);
+        }
+        template<>
+        inline std::string Load<std::string>(const std::string& fileName) {
+            return AoC::Helpers::ReadToken<std::string>(fileName);
+        }
+    }
+
     template <class T, int yearNo, int dayNo>
     class Day {
     private:
@@ -50,38 +87,8 @@ namespace AoC {
         virtual DayResult::PuzzleResult B() { return 0; };
 
         template<typename U>
-        U Load() {}
-        template<>
-        std::vector<std::vector<std::uint64_t>> Load<std::vector<std::vector<std::uint64_t>>>() {
-            return AoC::Helpers::ReadTokenGrid<std::uint64_t>(fileName);
-        }
-        template<>
-        std::vector<std::vector<std::uint32_t>> Load<std::vector<std::vector<std::uint32_t>>>() {
-            return AoC::Helpers::ReadTokenGrid<std::uint32_t>(fileName);
-        }
-        template<>
-        std::vector<std::vector<std::uint16_t>> Load<std::vector<std::vector<std::uint16_t>>>() {
-            return AoC::Helpers::ReadTokenGrid<std::uint16_t>(fileName);
-        }
-        template<>
-        std::vector<std::uint64_t> Load<std::vector<std::uint64_t>>() {
-            return AoC::Helpers::ReadTokens<std::uint64_t>(fileName);
-        }
-        template<>
-        std::vector<std::uint32_t> Load<std::vector<std::uint32_t>>() {
-            return AoC::Helpers::ReadTokens<std::uint32_t>(fileName);
-        }
-        template<>
-        std::vector<std::int64_t> Load<std::vector<std::int64_t>>() {
-            return AoC::Helpers::ReadCommaDelimitedList(fileName);
-        }
-        template<>
-        std::vector<std::string> Load<std::vector<std::string>>() {
-            return AoC::Helpers::ReadLines(fileName);
-        }
-        template<>
-        std::string Load<std::string>() {
-            return AoC::Helpers::ReadToken<std::string>(fileName);
+        U Load() {
+            return Loaders::Load<U>(fileName);
         }
     };
 }
