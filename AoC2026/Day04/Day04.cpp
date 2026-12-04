@@ -2,19 +2,13 @@
 #include <iostream>
 
 namespace AoC2026 {
-    Day04::BarCode::BarCode(std::string base) {
-        this->base = base;
-    }
-    void Day04::BarCode::Extend(const Day04::BarCode& other) {
-        this->base += other.base;
-    }
-    int Day04::BarCode::MinInstructions() {
+    int Day04::Solve(const std::string& base) {
         for (int len = 1; len < base.length(); len++) {
-            for (int i = 0; i < base.length(); i++) {
-                if (base[i] == '?') { continue; }
-
-                for (int j = i % len; j < base.length(); j += len) {
-                    if (base[j] != '?' and base[j] != base[i]) {
+            for (int i = 0; i < len; i++) {
+                char expected = base[i];
+                for (int j = i; j < base.length(); j += len) {
+                    if (expected == '?') { expected = base[j]; }
+                    else if (base[j] != '?' and base[j] != expected) {
                         goto next_length;
                     }
                 }
@@ -26,26 +20,20 @@ namespace AoC2026 {
         return base.length();
     }
 
-    void Day04::Parse() {
-        barcodes = {};
-        for (auto& barcode : rawData) {
-            barcodes.push_back(BarCode(barcode));
-        }
-    }
-
     AoC::DayResult::PuzzleResult Day04::A() {
         int res = 0;
-        for (auto& barcode : barcodes) {
-            res += barcode.MinInstructions();
+        for (auto& barcode : rawData) {
+            res += Solve(barcode);
         }
         return res;
     }
 
     AoC::DayResult::PuzzleResult Day04::B() {
-        auto fullBarCode = BarCode("");
-        for (auto& barcode : barcodes) {
-            fullBarCode.Extend(barcode);
+        std::string s = "";
+        s.reserve(30000);
+        for (auto& barcode : rawData) {
+            s += barcode;
         }
-        return fullBarCode.MinInstructions();
+        return Solve(s);
     }
 }

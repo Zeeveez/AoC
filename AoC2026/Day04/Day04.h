@@ -6,19 +6,7 @@
 namespace AoC2026 {
     class Day04 : public AoC::Day<std::vector<std::string>, 2026, 4> {
     private:
-        class BarCode {
-        private:
-            std::string base;
-
-        public:
-            BarCode(std::string base);
-            void Extend(const BarCode& other);
-            int MinInstructions();
-        };
-
-        std::vector<BarCode> barcodes = {};
-
-        void Parse() override;
+        int Solve(const std::string& base);
 
         AoC::DayResult::PuzzleResult A() override;
         AoC::DayResult::PuzzleResult B() override;
