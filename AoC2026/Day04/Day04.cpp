@@ -1,5 +1,4 @@
 #include "Day04.h"
-#include <iostream>
 
 namespace AoC2026 {
     int Day04::Solve(const std::string& base) {
