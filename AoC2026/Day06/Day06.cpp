@@ -85,7 +85,7 @@ namespace AoC2026 {
 
         for (auto& light : possiblePositions) {
             for (auto& position : light.second) {
-                std::cout << light.first << "\t" << position.first << "\t" << position.second << "\n";
+                //std::cout << light.first << "\t" << position.first << "\t" << position.second << "\n";
             }
         }
 
