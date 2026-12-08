@@ -4,7 +4,6 @@
 #include <map>
 #include <set>
 #include "../../Shared/Day/Day.h"
-#include "../../Helpers/GaussianElimination.h"
 
 namespace AoC2026 {
     class Day07 : public AoC::Day<std::vector<std::string>, 2026, 7> {
