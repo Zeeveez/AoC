@@ -1,8 +1,6 @@
 #include "Day08.h"
-#include <string>
-#include <vector>
-#include <sstream>
-#include <utility>
+#include <cstdint>
+#include <cmath>
 
 namespace AoC2026 {
     void Day08::Parse() {
