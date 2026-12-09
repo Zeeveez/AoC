@@ -11,5 +11,6 @@ int main()
     year.days.push_back(AoC2026::Day06().Run());
     year.days.push_back(AoC2026::Day07().Run());
     year.days.push_back(AoC2026::Day08().Run());
+    year.days.push_back(AoC2026::Day09().Run());
     std::cout << year;
 }

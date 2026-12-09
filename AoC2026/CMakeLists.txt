@@ -16,7 +16,7 @@ add_executable (AoC2026 "AoC2026.cpp" "AoC2026.h"
     "Day06/Day06.cpp" "Day06/Day06.h"   
     "Day07/Day07.cpp" "Day07/Day07.h"
     "Day08/Day08.cpp" "Day08/Day08.h"
-    #"Day09/Day09.cpp" "Day09/Day09.h"
+    "Day09/Day09.cpp" "Day09/Day09.h"
     #"Day10/Day10.cpp" "Day10/Day10.h"
     #"Day11/Day11.cpp" "Day11/Day11.h"
     #"Day12/Day12.cpp" "Day12/Day12.h"
@@ -35,7 +35,7 @@ configure_file("Day05/Day05.txt" "./2026/Day05.txt" COPYONLY)
 configure_file("Day06/Day06.txt" "./2026/Day06.txt" COPYONLY)
 configure_file("Day07/Day07.txt" "./2026/Day07.txt" COPYONLY)
 configure_file("Day08/Day08.txt" "./2026/Day08.txt" COPYONLY)
-#configure_file("Day09/Day09.txt" "./2026/Day09.txt" COPYONLY)
+configure_file("Day09/Day09.txt" "./2026/Day09.txt" COPYONLY)
 #configure_file("Day10/Day10.txt" "./2026/Day10.txt" COPYONLY)
 #configure_file("Day11/Day11.txt" "./2026/Day11.txt" COPYONLY)
 #configure_file("Day12/Day12.txt" "./2026/Day12.txt" COPYONLY)
