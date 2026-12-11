@@ -65,18 +65,19 @@ namespace AoC2026 {
         }
     }
 
-    std::vector<Day11::Range> Day11::Merge(std::vector<Day11::Range>& ranges) {
+    void Day11::Merge(std::vector<Day11::Range>& ranges) {
         std::sort(ranges.begin(), ranges.end(), [](auto& r1, auto& r2) { return r1.min < r2.min; });
-        std::vector<Day11::Range> newRanges = { ranges[0] };
-        for (std::size_t i = 1; i < ranges.size(); i++) {
-            if (newRanges.back().max >= ranges[i].min - 1) {
-                newRanges.back().max = std::max(newRanges.back().max, ranges[i].max);
+        std::size_t i = 0;
+        for (std::size_t j = 1; j < ranges.size(); j++) {
+            if (ranges[i].max >= ranges[j].min - 1) {
+                ranges[i].max = std::max(ranges[i].max, ranges[j].max);
             }
             else {
-                newRanges.push_back(ranges[i]);
+                i++;
+                ranges[i] = ranges[j];
             }
         }
-        return newRanges;
+        ranges.erase(ranges.begin() + i + 1, ranges.end());
     }
 
     AoC::DayResult::PuzzleResult Day11::A() {
@@ -95,7 +96,8 @@ namespace AoC2026 {
             for (auto& range : ranges) {
                 instruction.AddReverses(newRanges, range);
             }
-            ranges = Merge(newRanges);
+            Merge(newRanges);
+            ranges = newRanges;
         }
         std::uint64_t res = 0;
         for (auto& range : ranges) {

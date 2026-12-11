@@ -34,7 +34,7 @@ namespace AoC2026 {
         std::vector<Instruction> instructions = {};
 
         void Parse() override;
-        std::vector<Range> Merge(std::vector<Range>& ranges);
+        void Merge(std::vector<Range>& ranges);
 
         AoC::DayResult::PuzzleResult A() override;
         AoC::DayResult::PuzzleResult B() override;
