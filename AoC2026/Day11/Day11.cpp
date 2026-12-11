@@ -66,7 +66,6 @@ namespace AoC2026 {
     }
 
     std::vector<Day11::Range> Day11::Merge(std::vector<Day11::Range>& ranges) {
-        for (auto& range : ranges) { range.Sort(); }
         std::sort(ranges.begin(), ranges.end(), [](auto& r1, auto& r2) { return r1.min < r2.min; });
         std::vector<Day11::Range> newRanges = { ranges[0] };
         for (std::size_t i = 1; i < ranges.size(); i++) {
@@ -97,13 +96,6 @@ namespace AoC2026 {
                 instruction.AddReverses(newRanges, range);
             }
             ranges = Merge(newRanges);
-            //for (auto& range : ranges) {
-            //    std::cout << range.min << '-' << range.max << ", ";
-            //    //for (int i = range.min; i <= range.max; i++) {
-            //    //    std::cout << i << ", ";
-            //    //}
-            //}
-            //std::cout << "\n";
         }
         std::uint64_t res = 0;
         for (auto& range : ranges) {
