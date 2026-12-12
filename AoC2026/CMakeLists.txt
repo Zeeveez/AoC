@@ -7,7 +7,6 @@ cmake_minimum_required (VERSION 3.8)
 add_executable (AoC2026 "AoC2026.cpp" "AoC2026.h"
     "../Shared/Year/Year.h" "../Shared/Day/Day.h" "../Shared/Day/DayResult.h"
     "../Helpers/Helpers.cpp" "../Helpers/Helpers.h"
-    "../Helpers/GaussianElimination.cpp" "../Helpers/GaussianElimination.h"
     "Day01/Day01.cpp" "Day01/Day01.h"
     "Day02/Day02.cpp" "Day02/Day02.h" 
     "Day03/Day03.cpp" "Day03/Day03.h" 
@@ -19,7 +18,7 @@ add_executable (AoC2026 "AoC2026.cpp" "AoC2026.h"
     "Day09/Day09.cpp" "Day09/Day09.h"
     "Day10/Day10.cpp" "Day10/Day10.h"
     "Day11/Day11.cpp" "Day11/Day11.h"
-    #"Day12/Day12.cpp" "Day12/Day12.h"
+    "Day12/Day12.cpp" "Day12/Day12.h"
 )
 
 set_property(TARGET AoC2026 PROPERTY CXX_STANDARD 23)
@@ -38,4 +37,4 @@ configure_file("Day08/Day08.txt" "./2026/Day08.txt" COPYONLY)
 configure_file("Day09/Day09.txt" "./2026/Day09.txt" COPYONLY)
 configure_file("Day10/Day10.txt" "./2026/Day10.txt" COPYONLY)
 configure_file("Day11/Day11.txt" "./2026/Day11.txt" COPYONLY)
-#configure_file("Day12/Day12.txt" "./2026/Day12.txt" COPYONLY)
+configure_file("Day12/Day12.txt" "./2026/Day12.txt" COPYONLY)
